@@ -4,12 +4,11 @@ import { gsap } from '../lib/motion'
 import { stats, stackMarquee } from '../data'
 import Counter from './Counter'
 
-// A sentence made of words and inline image "pills".
+// Bio, revealed word by word on scroll. { em } = serif italic emphasis.
 const sentence = [
-  'Six', 'years', 'of', 'turning', 'CSVs,', 'APIs,', 'XML', 'and', 'spreadsheets', { img: '/img/server.jpg' },
-  'into', 'validated,', 'analysis‑ready', 'data.', 'I', 'care', 'about', 'the', 'unglamorous', 'parts:',
-  { em: 'schema contracts,' }, { em: 'idempotent loads,' }, { em: 'reconciliation to the row,' }, 'because',
-  'that’s', 'what', 'makes', 'the', { img: '/img/particles.jpg' }, 'dashboard', 'worth', 'believing.',
+  ...'Six years designing data and AI systems end to end, from the first stakeholder conversation to the dashboard on a director’s screen. I connect field data, platforms and the people who run them, and I make every step'.split(' '),
+  { em: 'traceable:' }, 'requirements', 'linked', 'to', 'tests,', { em: 'records reconciled to the row' }, 'and',
+  { em: 'recommendations backed by evidence.' },
 ]
 
 export default function Statement() {
@@ -27,17 +26,10 @@ export default function Statement() {
           scrollTrigger: { trigger: '.statement__text', start: 'top 80%', end: 'bottom 45%', scrub: true },
         },
       )
-      gsap.fromTo(
-        '.statement__text .pill',
-        { width: 0 },
-        {
-          width: (i, el) => el.dataset.w,
-          ease: 'expo.out',
-          duration: 1.4,
-          stagger: 0.2,
-          scrollTrigger: { trigger: '.statement__text', start: 'top 70%' },
-        },
-      )
+      gsap.from('.statement__byline > *', {
+        y: 24, autoAlpha: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08,
+        scrollTrigger: { trigger: '.statement__byline', start: 'top 85%' },
+      })
       gsap.from('.stat', {
         y: 60, autoAlpha: 0, duration: 1.2, ease: 'expo.out', stagger: 0.1,
         scrollTrigger: { trigger: '.stats', start: 'top 85%' },
@@ -50,18 +42,25 @@ export default function Statement() {
     <section className="statement theme-light" ref={root}>
       <div className="section-head mono">
         <span>(01)</span>
-        <span>Approach</span>
-        <span className="hide-sm">Data engineering · Analytics · Applied AI</span>
+        <span>Profile</span>
+        <span className="hide-sm">Solution architecture · Data engineering · Applied AI</span>
+      </div>
+
+      <div className="statement__byline">
+        <img src="/img/rodney-headshot.jpg" alt="Portrait of Ngoh Rodney Amah" width="88" height="88" />
+        <div>
+          <strong>Ngoh Rodney Amah</strong>
+          <span className="mono">Solutions Architect · Kigali, Rwanda</span>
+        </div>
+        <a className="statement__cv mono" href="/Ngoh-Rodney-Amah-CV.pdf" target="_blank" rel="noreferrer" data-cursor="CV ↗">
+          Résumé (PDF) ↗
+        </a>
       </div>
 
       <p className="statement__text">
         {sentence.map((w, i) =>
           typeof w === 'string' ? (
             <span key={i} className="w">{w} </span>
-          ) : w.img ? (
-            <span key={i} className="pill w" data-w="1.9em">
-              <img src={w.img} alt="" loading="lazy" />
-            </span>
           ) : (
             <em key={i} className="w serif italic">{w.em} </em>
           ),

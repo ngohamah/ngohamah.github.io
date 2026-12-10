@@ -65,13 +65,13 @@ export default function Hero({ ready }) {
           <span>{profile.role}</span>
         </p>
         <h1 className="hero__title">
-          <span className="line"><span>Raw data in,</span></span>
-          <span className="line"><span><em>trusted numbers</em> out.</span></span>
+          <span className="line"><span>Systems built for</span></span>
+          <span className="line"><span><em>decisions that matter.</em></span></span>
         </h1>
         <div className="hero__row">
           <p className="hero__intro hero__fade">
-            I design and ship ETL/ELT pipelines, lakehouses and AI systems that turn messy, multi-source data into
-            numbers teams can act on, from first ingest to the dashboard on a director’s screen.
+            Solutions architect and data engineer. I turn complex requirements into integrated, well-governed data
+            and AI systems: architected from evidence, tested end to end and handed over ready to run.
           </p>
           <div className="hero__ctas hero__fade">
             <Magnetic>
@@ -80,7 +80,8 @@ export default function Hero({ ready }) {
                 <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v16m0 0l-6-6m6 6l6-6" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
               </button>
             </Magnetic>
-            <a className="link-underline" href={`mailto:${profile.email}`}>Get in touch</a>
+            <a className="link-underline" href={profile.cv} target="_blank" rel="noreferrer" data-cursor="CV ↗">Download CV</a>
+            <a className="link-underline hide-sm" href={`mailto:${profile.email}`}>Get in touch</a>
           </div>
         </div>
       </div>

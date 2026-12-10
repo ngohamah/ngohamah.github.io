@@ -46,15 +46,15 @@ export default function Process() {
       <div className="section-head mono">
         <span>(03)</span>
         <span>Process</span>
-        <span className="hide-sm">How data moves through my hands</span>
+        <span className="hide-sm">How I deliver, from requirement to handover</span>
       </div>
 
       <h2 className="display process__title">
-        <span className="line"><span>From first byte</span></span>
-        <span className="line"><span>to <em>final decision.</em></span></span>
+        <span className="line"><span>From first requirement</span></span>
+        <span className="line"><span>to <em>final handover.</em></span></span>
       </h2>
 
-      <div className="process__rail" role="tablist" aria-label="Pipeline stages">
+      <div className="process__rail" role="tablist" aria-label="Delivery stages" style={{ gridTemplateColumns: `repeat(${process.length}, minmax(0, 1fr))` }}>
         <div className="process__track" aria-hidden="true">
           <motion.span
             className="process__fill"
@@ -102,6 +102,7 @@ export default function Process() {
               <motion.p className="mono process__name" variants={fx}>{s.title}</motion.p>
               <motion.h3 className="process__line" variants={fx}>{s.line}</motion.h3>
               <motion.p className="process__body" variants={fx}>{s.body}</motion.p>
+              <motion.p className="process__proof" variants={fx}><span className="mono">Proof</span>{s.proof}</motion.p>
               <motion.ul className="process__tools" variants={fx}>
                 {s.tools.map((t) => <li key={t} className="mono">{t}</li>)}
               </motion.ul>

@@ -3,7 +3,8 @@ const GH = 'https://github.com/ngohamah/'
 export const profile = {
   name: 'Ngoh Rodney Amah',
   short: 'Rodney',
-  role: 'Data & Analytics Engineer',
+  role: 'Solutions Architect · Data & AI Systems',
+  cv: '/Ngoh-Rodney-Amah-CV.pdf',
   location: 'Kigali, Rwanda',
   timezone: 'Africa/Kigali',
   email: 'namah@alumni.cmu.edu',
@@ -234,38 +235,90 @@ export const work = [
 export const process = [
   {
     n: '01',
-    title: 'Ingest',
-    line: 'Every format, landed raw and replayable.',
-    body: 'CSV, JSON, XML, XLSX, REST APIs and event streams arrive as they are and stay immutable, so any run can be replayed and audited.',
-    tools: ['Python', 'Pandas', 'Kafka', 'boto3', 'S3 / MinIO', 'Fabric Data Factory'],
+    title: 'Assess',
+    line: 'Start from evidence, not assumptions.',
+    body: 'Review what already exists: systems, data flows, contracts and the people who run them. Gaps, constraints and the decisions that need an owner are written down before anything gets designed.',
+    proof: 'Turned stakeholder demos into 43 prioritised change requests for VoiceUp.',
+    tools: ['Stakeholder interviews', 'Baseline review', 'Data profiling', 'Risk register'],
   },
   {
     n: '02',
-    title: 'Validate',
-    line: 'Bad rows are quarantined with a reason, never dropped.',
-    body: 'Schema contracts, type checks and business rules, reconciled to the row. Anything rejected is kept with a reason attached, so nothing disappears without a trace.',
-    tools: ['Pandera', 'pytest', 'SQL checks', 'Data-quality reports'],
+    title: 'Architect',
+    line: 'Compare options, record trade-offs, recommend one.',
+    body: 'Feasible architectures are weighed on performance, maintainability, lifecycle cost and risk. Components, data flows and interfaces are drawn so every team builds against the same picture.',
+    proof: 'Solutions Architect for VoiceUp: FastAPI, pgvector, Celery and speech services, end to end.',
+    tools: ['Solution options', 'Interface design', 'Data-flow diagrams', 'Cloud & on-prem'],
   },
   {
     n: '03',
-    title: 'Model',
-    line: 'Medallion layers, star schemas, one golden record.',
-    body: 'Bronze → Silver → Gold lakehouses, dimensional models and probabilistic record linkage that turn several systems into one trusted dataset.',
-    tools: ['PySpark', 'Delta Lake', 'SQL', 'PostgreSQL', 'Fabric Lakehouse'],
+    title: 'Specify',
+    line: 'Every requirement traceable to a test.',
+    body: 'Needs become measurable functional and non-functional requirements, each one linked to the specification and the test that proves it. Acceptance criteria are agreed before the build starts, not after.',
+    proof: '1,600+ automated tests and 94% coverage tied to agreed behaviour.',
+    tools: ['Requirements traceability', 'Schema contracts', 'Acceptance criteria', 'Agile · Scrum'],
   },
   {
     n: '04',
-    title: 'Orchestrate',
-    line: 'Scheduled, tested and deployed from code.',
-    body: 'DAGs, containers and CI pipelines with linting, unit tests and smoke tests, so pipelines fail loudly in CI and not quietly in production.',
-    tools: ['Airflow', 'Docker', 'GitHub Actions', 'GitLab CI', 'Celery'],
+    title: 'Integrate',
+    line: 'Devices, streams, platforms and people, connected.',
+    body: 'Data from field sources, APIs and event streams is landed, validated and reconciled to the row. Bad records are quarantined with a reason, so nothing disappears without a trace.',
+    proof: '41.8M transport records reconciled: Bronze = Silver + rejected + duplicates.',
+    tools: ['Kafka', 'PySpark', 'Airflow', 'Delta Lake', 'PostgreSQL', 'REST APIs'],
   },
   {
     n: '05',
-    title: 'Serve',
-    line: 'Dashboards, APIs and LLMs people actually use.',
-    body: 'The last mile matters most: semantic models, dashboards, APIs and grounded AI assistants that put reliable numbers in front of decision-makers.',
-    tools: ['Power BI · DAX', 'Streamlit', 'Metabase', 'Grafana', 'FastAPI', 'RAG · pgvector'],
+    title: 'Test & pilot',
+    line: 'Prove it end to end before it goes wide.',
+    body: 'Integrated test environments, CI gates and staged deployments catch defects early. Pilots are judged against agreed criteria, and residual risks are stated plainly.',
+    proof: 'Dev → preprod → prod with rollback, and a pilot shipped with DECA.',
+    tools: ['GitHub Actions', 'GitLab CI', 'Docker', 'pytest', 'Monitoring & alerting'],
+  },
+  {
+    n: '06',
+    title: 'Hand over',
+    line: 'Systems the next team can run without me.',
+    body: 'As-built architecture, runbooks, dashboards and documentation travel with every delivery, and workshops leave the owning team confident to operate and extend it.',
+    proof: 'Documentation and CI on every deliverable cut handover time and pipeline failures by 95%.',
+    tools: ['Runbooks', 'Power BI', 'Grafana', 'Workshops', 'Knowledge transfer'],
+  },
+]
+
+export const offerings = [
+  {
+    n: '01',
+    title: 'AI capabilities for organisations',
+    tag: 'AI that fits how your teams already work.',
+    proof: 'VoiceUp voice turns cut from 30s to 5s · research time per brief down 45% at Centreville.',
+  },
+  {
+    n: '02',
+    title: 'Data governance frameworks',
+    tag: 'Know where every record came from, and who may see it.',
+    proof: 'PII governance pipelines, lineage and quarantine-with-reason built into every layer.',
+  },
+  {
+    n: '03',
+    title: 'Pipelines, reconciliation, alerting & monitoring',
+    tag: 'Fail loudly in testing, never quietly in production.',
+    proof: '8+ production pipelines · 95% fewer failures · reconciliation enforced to the row.',
+  },
+  {
+    n: '04',
+    title: 'LLM & RAG architecture',
+    tag: 'Grounded answers from your own data, with citations.',
+    proof: 'RAG platforms with guardrails, hallucination benchmarks and cost monitoring.',
+  },
+  {
+    n: '05',
+    title: 'Cloud-native solutions',
+    tag: 'Scales with demand, recovers from failure, deploys from code.',
+    proof: 'Containerised dev, preprod and prod with rollback · AWS Certified Cloud Practitioner.',
+  },
+  {
+    n: '06',
+    title: 'Evidence-based research & institutional alignment',
+    tag: 'Recommendations an institution can defend.',
+    proof: 'CMU-trained in inference and research · options assessed against cost, risk and policy.',
   },
 ]
 
@@ -286,7 +339,8 @@ export const experience = [
     company: '7Loops Inc.',
     place: 'Delaware, USA · Remote',
     points: [
-      'Leading product and architecture for VoiceUp, an AI voice role-play platform, and directing a two-developer team through to a DECA pilot.',
+      'Leading product and architecture for VoiceUp, an AI voice role-play platform, directing a two-developer team through to a DECA pilot.',
+      'Turned stakeholder demos into 43 prioritised, traceable change requests, and designed dev, preprod and prod deployments with rollback.',
       'Architected the RAG backend and cut voice-turn response time from 20–30s to 5–10s.',
       'Built an 11-job GitLab CI pipeline: 94% coverage, 1,600+ tests and 67% faster test runs.',
     ],
@@ -335,8 +389,6 @@ export const archive = [
   { year: '2026', name: 'Multi-stage Prompting Workflow', cat: 'AI', stack: 'Python · LLMs', img: '/img/light2.jpg', href: GH + 'Multi-stage-ai-prompting-workflow' },
   { year: '2026', name: 'Real Estate Lead Generation', cat: 'AI', stack: 'OpenAI · Search APIs', img: '/img/london.jpg', href: GH + 'leads-generation' },
   { year: '2026', name: 'Task Tracker API', cat: 'Apps', stack: 'FastAPI', img: '/img/server.jpg', href: GH + 'FastAPI-task-tracker-project' },
-  { year: '2026', name: 'MT5 Risk Manager', cat: 'Apps', stack: 'MQL5', img: '/img/chart2.jpg', href: GH + 'MT5BasicRiskManager' },
-  { year: '2026', name: 'Rwanda Energy Calculator', cat: 'Apps', stack: 'JavaScript', img: '/img/kigali.jpg', href: GH + 'rwanda-energy-calculator-js' },
   { year: '2024', name: 'Tweet Sentiment Analysis', cat: 'AI', stack: 'Python · NLP', img: '/img/light2.jpg', href: GH + 'tweet-extraction-and-sentiment-analysis' },
   { year: '2022', name: 'Klangoo NLP Challenge · 2nd prize', cat: 'AI', stack: 'Python · NLP', img: '/img/particles.jpg', href: GH + 'klangoo_Project' },
 ]
@@ -356,6 +408,6 @@ export const recognition = [
 ]
 
 export const stackMarquee = [
-  'Python', 'PySpark', 'SQL', 'Apache Airflow', 'Kafka', 'Delta Lake', 'Microsoft Fabric', 'Power BI',
+  'Solution architecture', 'Python', 'PySpark', 'SQL', 'Apache Airflow', 'Kafka', 'Delta Lake', 'Microsoft Fabric', 'Power BI',
   'PostgreSQL', 'Docker', 'AWS', 'FastAPI', 'pgvector', 'GitHub Actions', 'Streamlit', 'Pandas', 'LLMs & RAG',
 ]

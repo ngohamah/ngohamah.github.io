@@ -6,9 +6,10 @@ import Magnetic from './Magnetic'
 
 const links = [
   { href: '#work', label: 'Work' },
-  { href: '#process', label: 'Process' },
+  { href: '#process', label: 'Approach' },
   { href: '#experience', label: 'Experience' },
   { href: '#about', label: 'About' },
+  { href: '#offerings', label: 'Offerings' },
 ]
 
 export default function Nav() {
@@ -46,6 +47,7 @@ export default function Nav() {
               <span data-text={l.label}>{l.label}</span>
             </a>
           ))}
+          <a href={profile.cv} target="_blank" rel="noreferrer" className="roll"><span data-text="Résumé ↗">Résumé ↗</span></a>
         </nav>
         <Magnetic>
           <a href="#contact" className="nav__cta" onClick={(e) => go(e, '#contact')}>
@@ -84,6 +86,7 @@ export default function Nav() {
             </ul>
             <div className="menu__foot mono">
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
+              <a href={profile.cv} target="_blank" rel="noreferrer">Résumé ↗</a>
               <a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>
               <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
             </div>
