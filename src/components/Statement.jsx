@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from '../lib/motion'
-import { stats, stackMarquee } from '../data'
+import { profile, stats, stackMarquee } from '../data'
 import Counter from './Counter'
 
 // Bio, revealed word by word on scroll. { em } = serif italic emphasis.
@@ -51,7 +51,7 @@ export default function Statement() {
           <strong>Ngoh Rodney Amah</strong>
           <span className="mono">Solutions Architect · Kigali, Rwanda</span>
         </div>
-        <a className="statement__cv mono" href="/Ngoh-Rodney-Amah-CV.pdf" target="_blank" rel="noreferrer" data-cursor="CV ↗">
+        <a className="statement__cv mono" href={profile.cv} target="_blank" rel="noreferrer" data-cursor="CV ↗">
           Résumé (PDF) ↗
         </a>
       </div>
