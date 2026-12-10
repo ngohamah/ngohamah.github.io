@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# CV source (private working copy). The published PDF lives in public/.
+cv/
