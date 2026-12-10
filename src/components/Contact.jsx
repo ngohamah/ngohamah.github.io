@@ -58,7 +58,7 @@ export default function Contact() {
         <p className="mono">(07) Offerings</p>
         <h2 className="contact__big" id="offerings">
           <span className="line"><span>What I bring</span></span>
-          <span className="line"><span>to <em>your table.</em></span></span>
+          <span className="line"><span>to <em>your team.</em></span></span>
         </h2>
 
         <ol className="offers">
