@@ -3,7 +3,7 @@ const GH = 'https://github.com/ngohamah/'
 export const profile = {
   name: 'Ngoh Rodney Amah',
   short: 'Rodney',
-  role: 'Solutions Architect · Data & AI Systems',
+  role: 'Solutions Architect · Data Platforms & Security',
   cv: `/Ngoh-Rodney-Amah-CV.pdf?v=${__CV_VERSION__}`, // version updates automatically
   location: 'Kigali, Rwanda',
   timezone: 'Africa/Kigali',
@@ -51,14 +51,45 @@ export const work = [
     links: [{ label: 'View repository', href: GH + 'nyc-taxi-trip-data-analysis-using-fabric' }],
   },
   {
-    id: 'voiceup',
+    id: 'meridian',
     index: '02',
+    title: 'Meridian Credit Risk Platform',
+    kicker: 'Batch & streaming data platform · AmaliTech',
+    year: '2026',
+    role: 'Platform & Data Engineer',
+    image: '/img/server.jpg',
+    tags: ['Microsoft Fabric', 'Kafka', 'Eventhouse', 'Power BI', 'Docker'],
+    headline: 'Five sources, one trusted view of credit risk.',
+    summary:
+      'A credit-risk platform for a bank that combines three hourly file feeds with two Kafka event streams, cleans them through a Bronze → Silver → Gold lakehouse, and serves executive, risk-operations and data-quality dashboards plus a live risk view.',
+    problem:
+      'Loan, bureau, transaction and market data arrived on different schedules and in different shapes, some of it carrying restricted personal data. The bank needed figures it could trace back to source, without exposing credentials or PII along the way.',
+    built: [
+      'Designed and built ingestion for five sources: hourly file feeds through Data Factory and two Kafka streams through Eventstreams, with events live in under 2 seconds.',
+      'Connected on-premises sources through a data gateway with read-only, least-privilege access keys, and kept every credential out of code and configuration.',
+      'Masked restricted PII before it reaches the reporting layers.',
+      'Defined data-quality rules with quarantine and release, plus failure and recovery alerts and feed-freshness checks.',
+      'Tested end to end against the client’s eight success criteria, with the workspace promoted DEV → UAT → PROD.',
+    ],
+    metrics: [
+      { v: '5', l: 'sources, batch + streaming' },
+      { v: '<2s', l: 'event to live store' },
+      { v: '98.55%', l: 'records passing quality rules' },
+      { v: '8', l: 'client success criteria tested' },
+    ],
+    flow: ['Files + Kafka', 'Bronze', 'Silver · quality', 'Gold · star schema', 'Power BI + live view'],
+    links: [],
+    note: 'AmaliTech project. Code is private.',
+  },
+  {
+    id: 'voiceup',
+    index: '03',
     title: 'VoiceUp',
     kicker: 'AI voice role-play platform · 7Loops',
     year: '2026',
     role: 'Technical Product Owner & Solutions Architect',
     image: '/img/mic.jpg',
-    tags: ['FastAPI', 'pgvector', 'Celery', 'Deepgram', 'Voxtral', 'Claude Haiku 4.5'],
+    tags: ['FastAPI', 'pgvector', 'Celery', 'Deepgram', 'Claude Haiku 4.5', 'RBAC', 'Trivy'],
     headline: 'Voice turns cut from 30 seconds to 5.',
     summary:
       'VoiceUp lets students rehearse high-stakes conversations with an AI that talks back. As co-founder I led the product and architecture, directed a two-developer team and took the platform to a DECA pilot.',
@@ -69,6 +100,7 @@ export const work = [
       'Directed latency work (streaming responses and caching) that brought voice-turn time down to 5–10 seconds.',
       'Turned stakeholder demos into 43 prioritised change requests and saw them through to the pilot.',
       'Built an 11-job GitLab CI pipeline with 94% coverage across 1,600+ tests, and cut test runtime by 67%.',
+      'Secured the platform with token-based login and role-based access (student, instructor, admin), and gated releases on SAST, secret detection, and dependency and container scanning with Trivy.',
       'Designed dev, preprod and prod Docker deployments with rollback.',
     ],
     metrics: [
@@ -83,13 +115,13 @@ export const work = [
   },
   {
     id: 'cot',
-    index: '03',
+    index: '04',
     title: 'COT Positioning Engine',
     kicker: 'CFTC data pipeline for macro analysis',
     year: '2023 — now',
     role: 'Data Engineer',
     image: '/img/chart2.jpg',
-    tags: ['Python', 'GitHub Actions', 'TypeScript', 'Pandas'],
+    tags: ['Python', 'GitHub Actions', 'TypeScript', 'Supabase', 'Row-level security'],
     headline: 'Forty years of institutional positioning, updated every Friday.',
     summary:
       'A pipeline that pulls Commitments of Traders reports from the CFTC, merges history back to 1986 with every new week, generates bullish and bearish positioning signals, and feeds an interactive TypeScript heatmap of buying and selling pressure.',
@@ -99,6 +131,8 @@ export const work = [
       'Extracted and processed 5,000+ COT reports covering 10+ U.S. futures markets.',
       'Merged a saved 1986–2016 history with yearly CFTC files into one clean store.',
       'Scheduled weekly updates and price backfills as GitHub Actions workflows.',
+      'Kept every credential in encrypted CI secrets and the database vault, required a shared secret on the ingestion endpoint, and locked the tables with row-level security.',
+      'Verified the stored history against the regulator’s own files: 31 of 31 years identical.',
       'Shipped a TypeScript app with heatmaps showing sentiment shifts across markets.',
     ],
     metrics: [
@@ -112,7 +146,7 @@ export const work = [
   },
   {
     id: 'centreville',
-    index: '04',
+    index: '05',
     title: 'Property Intelligence RAG',
     kicker: 'LLM platform · Centreville Partners, London',
     year: '2025',
@@ -142,7 +176,7 @@ export const work = [
   },
   {
     id: 'minidata',
-    index: '05',
+    index: '06',
     title: 'MiniData Platform',
     kicker: 'Dockerized sales analytics pipeline',
     year: '2026',
@@ -171,7 +205,7 @@ export const work = [
   },
   {
     id: 'heartbeat',
-    index: '06',
+    index: '07',
     title: 'Heartbeat Stream',
     kicker: 'Real-time Kafka monitoring pipeline',
     year: '2026',
@@ -188,19 +222,23 @@ export const work = [
       'Wrote a consumer that validates each reading and flags anything outside 60–160 bpm with a reason.',
       'Batched writes into indexed PostgreSQL tables for fast recent-activity queries.',
       'Added Grafana dashboards and CI through Docker Compose.',
+      'Built a companion Spark Structured Streaming pipeline that sustained about 2,600 events per second in 0.7-second micro-batches, routing every invalid row to a reject store.',
     ],
     metrics: [
       { v: 'Real-time', l: 'event streaming' },
       { v: '60–160', l: 'bpm validation band' },
       { v: '0', l: 'silent drops' },
-      { v: 'CI', l: 'on every push' },
+      { v: '2,600/s', l: 'Spark streaming throughput' },
     ],
     flow: ['Simulator', 'Kafka producer', 'Topic', 'Validate', 'Postgres → Grafana'],
-    links: [{ label: 'View repository', href: GH + 'Kafka-Patient-Heartbeat-Data-Pipeline' }],
+    links: [
+      { label: 'Kafka repository', href: GH + 'Kafka-Patient-Heartbeat-Data-Pipeline' },
+      { label: 'Spark streaming repository', href: GH + 'Pyspark-batch-and-stream-processing' },
+    ],
   },
   {
     id: 'lastmile',
-    index: '07',
+    index: '08',
     title: 'Last Mile Auditor',
     kicker: 'E-commerce logistics pipeline & dashboard',
     year: '2026',
@@ -312,7 +350,7 @@ export const offerings = [
     n: '05',
     title: 'Cloud-native solutions',
     tag: 'Scales with demand, recovers from failure, deploys from code.',
-    proof: 'Containerised dev, preprod and prod with rollback · AWS Certified Cloud Practitioner.',
+    proof: 'Containerised dev, preprod and prod with rollback · SAST and Trivy scanning in CI · AWS Certified Cloud Practitioner.',
   },
   {
     n: '06',
@@ -329,7 +367,7 @@ export const experience = [
     company: 'AmaliTech',
     place: 'Kigali, Rwanda',
     points: [
-      'Designed, built and deployed 8+ end-to-end data pipelines and 5+ analytics dashboards across e-commerce, logistics, healthcare, entertainment and edTech.',
+      'Designed, built and deployed 8+ end-to-end batch and streaming data pipelines and 5+ analytics dashboards across banking, e-commerce, logistics, healthcare, entertainment and edTech.',
       'Added linting, CI workflows, unit tests and documentation to every deliverable, cutting pipeline failures by 95% and shortening handover for new contributors.',
     ],
   },
@@ -344,7 +382,8 @@ export const experience = [
       'Prepared procurement documentation for AI tools and platform services, with subscription and server cost estimates.',
       'Set repository and code-management rules, and designed dev, preprod and prod deployments with rollback.',
       'Architected the RAG backend and cut voice-turn response time from 20–30s to 5–10s.',
-      'Built an 11-job GitLab CI pipeline: 94% coverage, 1,600+ tests and 67% faster test runs.',
+      'Built an 11-job GitLab CI pipeline: 94% coverage, 1,600+ tests and 67% faster test runs, with SAST, secret detection and Trivy container scanning.',
+      'Implemented token-based authentication and role-based access control across the platform.',
     ],
   },
   {
@@ -412,7 +451,7 @@ export const archive = [
 export const archiveCats = ['All', 'Pipelines', 'Streaming', 'Analytics', 'AI', 'Apps']
 
 export const education = [
-  { school: 'Carnegie Mellon University', detail: 'M.S. Information Technology', years: '2023 — 2025', place: 'Kigali & Pittsburgh' },
+  { school: 'Carnegie Mellon University', detail: 'M.S. Information Technology · incl. Information Security', years: '2023 — 2025', place: 'Kigali & Pittsburgh' },
   { school: 'Ashesi University', detail: 'B.Sc. Computer Science', years: '2019 — 2023', place: 'Accra' },
 ]
 
@@ -425,5 +464,5 @@ export const recognition = [
 
 export const stackMarquee = [
   'Solution architecture', 'Python', 'PySpark', 'SQL', 'Apache Airflow', 'Kafka', 'Delta Lake', 'Microsoft Fabric', 'Power BI',
-  'PostgreSQL', 'Docker', 'AWS', 'FastAPI', 'pgvector', 'GitHub Actions', 'Streamlit', 'Pandas', 'LLMs & RAG',
+  'PostgreSQL', 'Docker', 'AWS', 'RBAC & secrets management', 'SAST · Trivy', 'FastAPI', 'pgvector', 'GitHub Actions', 'Streamlit', 'Pandas', 'LLMs & RAG',
 ]

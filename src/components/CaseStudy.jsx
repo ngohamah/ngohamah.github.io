@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { motion } from 'motion/react'
 import PipelineDiagram from './PipelineDiagram'
+import { work } from '../data'
 
 const ease = [0.76, 0, 0.24, 1]
 const up = {
@@ -31,7 +32,7 @@ export default function CaseStudy({ project: p, onClose, onNext }) {
       transition={{ duration: 0.85, ease }}
     >
       <div className="case__bar mono">
-        <span>{p.index} / 07 · {p.title}</span>
+        <span>{p.index} / {String(work.length).padStart(2, '0')} · {p.title}</span>
         <button ref={closeBtn} className="case__close" onClick={onClose} data-cursor="hover" aria-label="Close case study">
           Close <span aria-hidden="true">✕</span>
         </button>
