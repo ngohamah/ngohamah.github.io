@@ -65,7 +65,7 @@ export default function Hero({ ready }) {
           <span>{profile.role}</span>
         </p>
         <h1 className="hero__title">
-          <span className="line"><span>Systems built for</span></span>
+          <span className="line"><span>Building systems for</span></span>
           <span className="line"><span><em>decisions that matter.</em></span></span>
         </h1>
         <div className="hero__row">
