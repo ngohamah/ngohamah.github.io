@@ -238,7 +238,7 @@ export const process = [
     title: 'Assess',
     line: 'Start from evidence, not assumptions.',
     body: 'Review what already exists: systems, data flows, contracts and the people who run them. Gaps, constraints and the decisions that need an owner are written down before anything gets designed.',
-    proof: 'Turned stakeholder demos into 43 prioritised change requests for VoiceUp.',
+    proof: 'Built a 2008–2024 district yield baseline from national survey reports, with every evidence gap documented.',
     tools: ['Stakeholder interviews', 'Baseline review', 'Data profiling', 'Risk register'],
   },
   {
@@ -247,14 +247,14 @@ export const process = [
     line: 'Compare options, record trade-offs, recommend one.',
     body: 'Feasible architectures are weighed on performance, maintainability, lifecycle cost and risk. Components, data flows and interfaces are drawn so every team builds against the same picture.',
     proof: 'Solutions Architect for VoiceUp: FastAPI, pgvector, Celery and speech services, end to end.',
-    tools: ['Solution options', 'Interface design', 'Data-flow diagrams', 'Cloud & on-prem'],
+    tools: ['Solution options', 'Interface design', 'Data-flow diagrams', 'Procurement specs & cost estimates'],
   },
   {
     n: '03',
     title: 'Specify',
     line: 'Every requirement traceable to a test.',
     body: 'Needs become measurable functional and non-functional requirements, each one linked to the specification and the test that proves it. Acceptance criteria are agreed before the build starts, not after.',
-    proof: '1,600+ automated tests and 94% coverage tied to agreed behaviour.',
+    proof: 'Kept a requirements traceability document from stakeholder need to delivery, backed by 1,600+ automated tests.',
     tools: ['Requirements traceability', 'Schema contracts', 'Acceptance criteria', 'Agile · Scrum'],
   },
   {
@@ -318,7 +318,7 @@ export const offerings = [
     n: '06',
     title: 'Evidence-based research & institutional alignment',
     tag: 'Recommendations an institution can defend.',
-    proof: 'CMU-trained in inference and research · options assessed against cost, risk and policy.',
+    proof: 'Satellite crop-yield practicum with InstaDeep · options assessed on data needs, cost and feasibility.',
   },
 ]
 
@@ -340,7 +340,9 @@ export const experience = [
     place: 'Delaware, USA · Remote',
     points: [
       'Leading product and architecture for VoiceUp, an AI voice role-play platform, directing a two-developer team through to a DECA pilot.',
-      'Turned stakeholder demos into 43 prioritised, traceable change requests, and designed dev, preprod and prod deployments with rollback.',
+      'Turned stakeholder demos into 43 prioritised change requests and kept a requirements traceability document from stakeholder need to delivery.',
+      'Prepared procurement documentation for AI tools and platform services, with subscription and server cost estimates.',
+      'Set repository and code-management rules, and designed dev, preprod and prod deployments with rollback.',
       'Architected the RAG backend and cut voice-turn response time from 20–30s to 5–10s.',
       'Built an 11-job GitLab CI pipeline: 94% coverage, 1,600+ tests and 67% faster test runs.',
     ],
@@ -352,7 +354,18 @@ export const experience = [
     place: 'London, UK · Remote',
     points: [
       'Built a RAG platform over property data that gives advisors grounded, cited answers and cut research time per brief by 45%.',
-      'Engineered ingestion and embedding pipelines that feed a live dashboard covering 30+ markets.',
+      'Designed ingestion and embedding pipelines that turn geolocated valuation, lease and zoning records into location-aware insights across 30+ markets.',
+    ],
+  },
+  {
+    period: '2025',
+    role: 'M.S. Practicum · Data Acquisition & Geospatial Data Lead',
+    company: 'InstaDeep × CMU-Africa',
+    place: 'Kigali, Rwanda',
+    points: [
+      'Led data acquisition in a 5-person team building a satellite-based crop-yield estimation pipeline for Rwanda’s staple crops, scoped to include food-security alerts and a planner dashboard.',
+      'Built a 2008–2024 district-level yield baseline from NISR and Ministry of Agriculture reports, documenting evidence gaps under a signed data-sharing agreement.',
+      'Derived monthly NDVI, EVI, LAI and MTCI indicators from Sentinel-2 imagery, benchmarked five classifiers on 2,609 labelled field samples, and co-authored an options assessment of three modelling approaches.',
     ],
   },
   {
@@ -372,6 +385,7 @@ export const experience = [
     place: 'Accra, Ghana · Remote',
     points: [
       'Produced tree-level training data from aerial imagery for crop-yield models and validated labels against the annotation guidelines.',
+      'Compared labelling tools on features, export formats, collaboration and cost, and delivered an evaluation to guide software selection.',
     ],
   },
 ]

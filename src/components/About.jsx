@@ -95,7 +95,7 @@ export default function About() {
         </div>
         <div className="about__col">
           <h3 className="mono">Beyond the pipeline</h3>
-          <div className="about__item"><div><strong>Quantitative Research Lead</strong><span>Market-structure research & risk education</span></div><span className="mono muted">2023 —</span></div>
+          <div className="about__item"><div><strong>Founder & Risk Engineer, Confluence</strong><span>Quantitative research platform · 30+ practitioners trained</span></div><span className="mono muted">2023 —</span></div>
           <div className="about__item"><div><strong>Programming Instructor, PremierDev</strong><span>Digital literacy for early learners</span></div><span className="mono muted">2021</span></div>
           <div className="about__item"><div><strong>Languages</strong><span>English · French (intermediate)</span></div><span className="mono muted" /></div>
         </div>
