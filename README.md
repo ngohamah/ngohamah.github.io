@@ -23,7 +23,7 @@ Photography is from [Unsplash](https://unsplash.com) (Unsplash License), by Alex
 
 The CV's LaTeX source is in `cv/`. That folder is git-ignored, so it stays local and is never pushed to GitHub. The site serves the compiled copy from `public/Ngoh-Rodney-Amah-CV.pdf`.
 
-After editing `cv/NgohRodneyAmah_CV_ITS_Architect.tex`:
+After editing `cv/NgohRodneyAmah_CV_Platform_Data_Security_Architect.tex`:
 
 ```bash
 npm run cv     # compile with Tectonic (brew install tectonic) and copy the PDF into public/

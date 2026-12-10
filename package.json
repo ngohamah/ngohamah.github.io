@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "cv": "tectonic --outdir cv cv/NgohRodneyAmah_CV_ITS_Architect.tex && cp cv/NgohRodneyAmah_CV_ITS_Architect.pdf public/Ngoh-Rodney-Amah-CV.pdf"
+    "cv": "tectonic --outdir cv cv/NgohRodneyAmah_CV_Platform_Data_Security_Architect.tex && cp cv/NgohRodneyAmah_CV_Platform_Data_Security_Architect.pdf public/Ngoh-Rodney-Amah-CV.pdf"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
