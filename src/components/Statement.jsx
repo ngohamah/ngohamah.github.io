@@ -6,9 +6,8 @@ import Counter from './Counter'
 
 // Bio, revealed word by word on scroll. { em } = serif italic emphasis.
 const sentence = [
-  ...'Six years designing data and AI systems end to end, from the first stakeholder conversation to the dashboard on a director’s screen. I connect field data, platforms and the people who run them, and I make every step'.split(' '),
-  { em: 'traceable:' }, 'requirements', 'linked', 'to', 'tests,', { em: 'records reconciled to the row' }, 'and',
-  { em: 'recommendations backed by evidence.' },
+  ...'Six years designing data and AI systems end to end. I connect platforms, data and the people who run them, and make every decision'.split(' '),
+  { em: 'traceable to evidence.' },
 ]
 
 export default function Statement() {

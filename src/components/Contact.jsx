@@ -18,18 +18,6 @@ export default function Contact() {
         y: 50, autoAlpha: 0, duration: 1.1, ease: 'expo.out', stagger: 0.07,
         scrollTrigger: { trigger: '.offers', start: 'top 85%' },
       })
-      // marquee speeds up / reverses with scroll velocity
-      const tl = gsap.to('.contact__marquee-track', { xPercent: -50, ease: 'none', duration: 28, repeat: -1 })
-      gsap.to({}, {
-        scrollTrigger: {
-          trigger: root.current, start: 'top bottom', end: 'bottom top',
-          onUpdate: (self) => {
-            const v = gsap.utils.clamp(-4, 4, self.getVelocity() / 400)
-            gsap.to(tl, { timeScale: 1 + Math.abs(v), duration: 0.3, overwrite: true })
-            gsap.to(tl, { timeScale: 1, duration: 1.2, delay: 0.3 })
-          },
-        },
-      })
     },
     { scope: root },
   )
@@ -46,14 +34,6 @@ export default function Contact() {
 
   return (
     <footer className="contact" id="contact" ref={root}>
-      <div className="contact__marquee" aria-hidden="true">
-        <div className="contact__marquee-track">
-          {[0, 1].map((k) => (
-            <span key={k}>Built to be trusted <i>✳</i> Architected to last <i>✳</i> </span>
-          ))}
-        </div>
-      </div>
-
       <div className="contact__inner">
         <p className="mono">(07) Offerings</p>
         <h2 className="contact__big" id="offerings">
