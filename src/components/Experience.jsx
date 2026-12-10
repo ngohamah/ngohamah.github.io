@@ -72,6 +72,11 @@ export default function Experience() {
                         <ul>
                           {x.points.map((pt) => <li key={pt}>{pt}</li>)}
                         </ul>
+                        {x.link && (
+                          <a className="link-underline xp__link" href={x.link.href} target="_blank" rel="noreferrer" data-cursor="Open ↗">
+                            {x.link.label} ↗
+                          </a>
+                        )}
                       </div>
                     </motion.div>
                   )}

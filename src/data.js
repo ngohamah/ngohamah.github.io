@@ -4,7 +4,7 @@ export const profile = {
   name: 'Ngoh Rodney Amah',
   short: 'Rodney',
   role: 'Solutions Architect · Data & AI Systems',
-  cv: '/Ngoh-Rodney-Amah-CV.pdf?v=20261210',
+  cv: '/Ngoh-Rodney-Amah-CV.pdf?v=20261210b',
   location: 'Kigali, Rwanda',
   timezone: 'Africa/Kigali',
   email: 'namah@alumni.cmu.edu',
@@ -362,6 +362,7 @@ export const experience = [
     role: 'M.S. Practicum · Data Acquisition & Geospatial Data Lead',
     company: 'InstaDeep × CMU-Africa',
     place: 'Kigali, Rwanda',
+    link: { label: 'Rwanda Crop Yield Predictor', href: 'https://ypredicator.kareralabs.com' },
     points: [
       'Led data acquisition in a 5-person team building a satellite-based crop-yield estimation pipeline for Rwanda’s staple crops, scoped to include food-security alerts and a planner dashboard.',
       'Built a 2008–2024 district-level yield baseline from NISR and Ministry of Agriculture reports, documenting evidence gaps under a signed data-sharing agreement.',
@@ -403,6 +404,7 @@ export const archive = [
   { year: '2026', name: 'Multi-stage Prompting Workflow', cat: 'AI', stack: 'Python · LLMs', img: '/img/light2.jpg', href: GH + 'Multi-stage-ai-prompting-workflow' },
   { year: '2026', name: 'Real Estate Lead Generation', cat: 'AI', stack: 'OpenAI · Search APIs', img: '/img/london.jpg', href: GH + 'leads-generation' },
   { year: '2026', name: 'Task Tracker API', cat: 'Apps', stack: 'FastAPI', img: '/img/server.jpg', href: GH + 'FastAPI-task-tracker-project' },
+  { year: '2025', name: 'Rwanda Crop Yield Predictor · InstaDeep', cat: 'AI', stack: 'Sentinel-2 · Earth Engine · ML', img: '/img/kigali.jpg', href: 'https://ypredicator.kareralabs.com' },
   { year: '2024', name: 'Tweet Sentiment Analysis', cat: 'AI', stack: 'Python · NLP', img: '/img/light2.jpg', href: GH + 'tweet-extraction-and-sentiment-analysis' },
   { year: '2022', name: 'Klangoo NLP Challenge · 2nd prize', cat: 'AI', stack: 'Python · NLP', img: '/img/particles.jpg', href: GH + 'klangoo_Project' },
 ]

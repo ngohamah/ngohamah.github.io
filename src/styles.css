@@ -706,3 +706,4 @@ a.archive__row:hover .archive__arrow { transform: rotate(45deg); }
   .offers { grid-template-columns: 1fr; }
   .offer:nth-child(even) { padding-left: 0; border-left: 0; }
 }
+.xp__link { display: inline-block; margin-top: 18px; font-size: 15px; }
