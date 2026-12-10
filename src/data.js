@@ -4,7 +4,7 @@ export const profile = {
   name: 'Ngoh Rodney Amah',
   short: 'Rodney',
   role: 'Solutions Architect · Data & AI Systems',
-  cv: '/Ngoh-Rodney-Amah-CV.pdf?v=20261210b',
+  cv: '/Ngoh-Rodney-Amah-CV.pdf?v=20261210c',
   location: 'Kigali, Rwanda',
   timezone: 'Africa/Kigali',
   email: 'namah@alumni.cmu.edu',
